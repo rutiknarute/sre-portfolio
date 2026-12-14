@@ -1,5 +1,7 @@
 # Rutik Narute — SRE portfolio
 
+**Live site: [rutiksre.vercel.app](https://rutiksre.vercel.app)**
+
 A single-page portfolio for Site Reliability Engineering roles, built with Next.js 16, React 19, Tailwind CSS v4, Motion and Lenis.
 
 ## Run it
@@ -25,7 +27,7 @@ The palette lives at the top of [`src/app/globals.css`](src/app/globals.css) (`@
 
 ## Deploy
 
-Deploy to Vercel. Set `NEXT_PUBLIC_SITE_URL` (for example `https://your-domain.com`) so link previews on LinkedIn and elsewhere resolve correctly.
+Deployed on Vercel. Every push to `main` deploys to production automatically. If you add a custom domain, set `NEXT_PUBLIC_SITE_URL` to it so link previews on LinkedIn and elsewhere use that domain.
 
 ## What's on the page
 
