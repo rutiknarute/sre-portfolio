@@ -4,12 +4,12 @@ import {
   motion,
   useInView,
   useMotionValue,
-  useReducedMotion,
   useSpring,
   useTransform,
 } from "motion/react";
 import { useEffect, useId, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { experience } from "@/content/site";
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { EASE_OUT } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -37,10 +37,11 @@ const SCRIPT: Line[] = [
 ];
 
 function useTypewriter(script: Line[], start: boolean) {
-  const reduce = useReducedMotion();
+  // Hydrates as "not reduced" to match the server render, then skips straight to the full script.
+  const reduce = useMediaQuery("(prefers-reduced-motion: reduce)");
   const [step, setStep] = useState(0);
   const [typed, setTyped] = useState(0);
-  const finished = Boolean(reduce) || step >= script.length;
+  const finished = reduce || step >= script.length;
 
   useEffect(() => {
     if (!start || finished) return;

@@ -120,7 +120,8 @@ export function Projects() {
       <div className="container-page">
         <SectionHeading id="projects-title" title={sections.projects.title} />
 
-        <div className="mt-14 space-y-6 lg:tall:space-y-10">
+        {/* Flex gap, not margins: the last card carries no margin, so Contact keeps the usual section spacing. */}
+        <div className="mt-14 flex flex-col gap-6 lg:tall:gap-10">
           {projects.map((project, index) => (
             <ProjectCard
               key={project.id}

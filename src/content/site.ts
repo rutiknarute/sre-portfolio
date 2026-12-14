@@ -202,12 +202,9 @@ export const projects: Project[] = [
 ];
 
 export const sections = {
-  experience: {
-    title: "Every role, a little closer to production.",
-  },
-  projects: {
-    title: "Side projects with production habits.",
-  },
+  experience: { title: "Experience" },
+  projects: { title: "Projects" },
+  contact: { title: "Connect with me" },
 };
 
 export const contact = {

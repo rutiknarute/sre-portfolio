@@ -6,7 +6,8 @@ import { useEffect, useState, type ComponentType } from "react";
 import { useCommandMenu } from "@/components/command/command-menu";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/reveal";
-import { contact, profile } from "@/content/site";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { contact, profile, sections } from "@/content/site";
 import { cn, copyText } from "@/lib/utils";
 
 type ContactLink = { label: string; href: string; icon: ComponentType<{ className?: string }> };
@@ -35,13 +36,15 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" aria-label="Contact" className="relative isolate scroll-mt-28 overflow-hidden pb-24 sm:pb-32">
+    <section id="contact" aria-labelledby="contact-title" className="section-y relative isolate overflow-hidden">
       <div className="container-page flex flex-col items-center text-center">
-        <Reveal>
+        <SectionHeading id="contact-title" title={sections.contact.title} />
+
+        <Reveal delay={0.08} className="mt-6">
           <p className="mx-auto max-w-md text-lg leading-relaxed text-pretty text-fg-muted">{contact.body}</p>
         </Reveal>
 
-        <Reveal delay={0.1} className="mt-10 w-full max-w-2xl">
+        <Reveal delay={0.16} className="mt-10 w-full max-w-2xl">
           <div className="group relative flex items-center gap-2 rounded-full border border-white/10 bg-ink-900/70 p-2 pl-3 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.8)] backdrop-blur transition-colors hover:border-signal/30 sm:pl-4">
             <span className="hidden size-10 shrink-0 items-center justify-center rounded-full bg-signal/10 text-signal sm:flex">
               <Mail className="size-[18px]" />
@@ -78,7 +81,7 @@ export function Contact() {
           </div>
         </Reveal>
 
-        <Reveal delay={0.18} className="mt-4 grid w-full max-w-2xl grid-cols-1 gap-3 sm:grid-cols-3">
+        <Reveal delay={0.24} className="mt-4 grid w-full max-w-2xl grid-cols-1 gap-3 sm:grid-cols-3">
           {links.map((link) => {
             const Icon = link.icon;
             return (

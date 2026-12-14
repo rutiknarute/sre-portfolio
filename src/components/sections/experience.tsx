@@ -114,11 +114,7 @@ export function Experience() {
       <div className="container-page grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-32">
-            <SectionHeading
-              id="experience-title"
-              title={sections.experience.title}
-              className="[&_h2]:text-[clamp(2.25rem,4.4vw,3.4rem)]"
-            />
+            <SectionHeading id="experience-title" title={sections.experience.title} />
           </div>
         </div>
 
